@@ -4,6 +4,10 @@
   box-sizing: border-box;
 }
 
+html {
+    background-color: var(--darker);
+}
+
 :root {
     --light: #ffffff;
     --dark:  #303030;
@@ -13,8 +17,10 @@
 
 body {
     margin: 0;
+    min-height: 100dvh;
     font-family: 'Nunito' , sans-serif;
     background: radial-gradient(circle at top, #242424, #141414) fixed;
+    
 }
 
 .grid-container{
