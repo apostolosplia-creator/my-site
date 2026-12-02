@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+    --light: #ffffff;
+    --dark:  #303030;
+    --accent: #49c5b6;
+    --darker: #1a1a1a;
+}
+
+body {
+    margin: 0;
+    font-family: 'Nunito' , sans-serif;
+    background: radial-gradient(circle at top, #242424, #141414) fixed;
+}
+
+.grid-container{
+    display: grid;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-columns: 1fr;
+    grid-template-rows: 100px 1fr 50px;
+    grid-template-areas: 
+        "header"
+        "main"
+        "footer";
+    gap: 1rem;
+
+}
+
+.header {
+    grid-area: header;
+    display: flex;
+    align-items: center;
+    gap: 70px;
+    justify-content: center;
+}
+.main {grid-area: main;}
+.footer {grid-area: footer;}
+
+
+
+.grid-container > * {
+    background-color: var(--dark);
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    color: var(--light);
+    text-align: center;
+    align-content: center;
+    box-shadow:
+        0 0 8px rgba(73, 197, 182, 0.35),
+        0 0 20px rgba(73, 197, 182, 0.15);
+}
+
+.header a {
+    text-decoration: none;
+    color: var(--light);
+    transition: color 0.2s, scale 0.2s
+}
+
+.header a:hover {
+    color: var(--accent);
+    scale: 1.1;
+}
+
+.footer p {
+    font-size: smaller;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--light);
+    position: fixed;
+    top: 15px;
+    right: 30px;
+    display: none;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: 0.1s;
+    z-index: 10;
+}
+
+.menu-btn:hover{
+    scale: 1.1;
+}
+
+.menu-btn span {
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.menu-btn.active .spans span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.active .spans span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.menu-btn.active .spans span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.spans {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.spans span {
+    display: block;
+    width: 20px;
+    height: 5px;
+    background-color: var(--accent);
+    border-radius: 12px;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+@media (max-width: 768px) {
+    .grid-container > .header {
+        box-shadow: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        height: 100dvh;
+        width: 200px;
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 70px;
+        gap: 50px;
+        z-index: 5;
+        border-radius: 12px 0 0 12px;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                    visibility 0.35s;
+        visibility: hidden;
+    }
+
+    .grid-container > .header.open {
+        transform: translateX(0);
+        box-shadow: -4px 0 20px rgba(73, 197, 182, 0.25);
+        visibility: visible;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 50px;
+        grid-template-areas:
+            "main"
+            "footer";
+    }
+
+    .menu-btn { display: flex; }
+    .footer p { font-size: x-small; }
+}
