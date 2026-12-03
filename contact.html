@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a1a">
+
+    <title>Επικοινωνία</title>
+
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="contact.css">
+    <script src="layout.js" defer></script>
+    <script src="contact.js" defer></script>
+
+</head>
+<body>
+    
+    <div class="grid-container">
+        <nav class="header">
+            <a href="index.html">Αρχική</a>
+            <a href="aboutme.html">Σχετικά με εμένα</a>
+            <a href="studies.html">Σπουδές</a>
+            <a href="interests.html">Ενδιαφέροντα</a>
+            <a href="contact.html" class="active">Επικοινωνία</a>
+        </nav>
+
+        <div class="main">
+            
+            <div class="contact-grid">
+
+                <h1 class="title">ΕΠΙΚΟΙΝΩΝΙΑ</h1>
+
+                <div class="information">
+                    <h2>ΠΛΗΡΟΦΟΡΙΕΣ</h2>
+                    <p>Όνομα: Απόστολος</p>
+                    <p>Επίθετο: Πλιάκος</p>
+                    <p>email: <a href="mailto:apospla2@ihu.gr" class="mail-link">aposplia2@ihu.gr</a></p>
+                </div>
+
+                <form class="form-grid">
+                    <h3>ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</h3>
+                    <input type="text" class="fname" placeholder="Όνομα" required>
+                    <input type="text" class="lname" placeholder="Επίθετο" required>
+                    <input type="text" class="country" placeholder="Χώρα" required>
+                    <input type="text" class="email" placeholder="mail" required>
+                    <div class="Utext-wrap">
+                        <textarea class="Utext" placeholder="Γράψτε" maxlength="100" required></textarea>
+                        <span class="counter">0 / 100</span>
+                    </div>
+                    <button type="submit">ΥΠΟΒΟΛΗ</button>
+                    <span class="success" aria-live="polite">✓</span>  
+                    
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Απόστολος Πλιάκος | Εργασία στο πλαίσιο του μαθήματος Γλώσσες & Τεχνολογίες Ιστού</p>
+        </div>
+    </div>
+
+    <button class="menu-btn" aria-label="Μενού" aria-expanded="false">
+        <span class="spans">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+        <span class="menu-text">Menu</span>
+    </button>
+
+
+
+</body>
+</html>

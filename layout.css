@@ -44,11 +44,12 @@ body {
     align-items: center;
     gap: 70px;
     justify-content: center;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0.35s;
 }
 .main {grid-area: main;}
+
 .footer {grid-area: footer;}
-
-
 
 .grid-container > * {
     background-color: var(--dark);
@@ -60,6 +61,12 @@ body {
     box-shadow:
         0 0 8px rgba(73, 197, 182, 0.35),
         0 0 20px rgba(73, 197, 182, 0.15);
+}
+
+.header a.active {
+    color: var(--accent);
+    scale: 1.1;
+    border-bottom: 2px solid var(--accent);
 }
 
 .header a {
@@ -90,7 +97,7 @@ body {
     align-items: center;
     gap: 5px;
     cursor: pointer;
-    transition: 0.1s;
+    transition: scale 0.15s ease, translate 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     z-index: 10;
 }
 
@@ -100,6 +107,10 @@ body {
 
 .menu-btn span {
     transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.menu-btn.active{
+    transform: translateY(0);
 }
 
 .menu-btn.active .spans span:nth-child(1) {
@@ -130,6 +141,45 @@ body {
     transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
+
+
+
+@media (max-width: 992px) {
+    .grid-container > .header {
+        box-shadow: none;
+        position: fixed;
+        top: 0;
+        height: 100px;
+        width: 100dvw;
+        z-index: 10;
+        transform: translateY(-100%);
+        visibility: hidden;
+    }
+
+    .grid-container >.header.open {
+        transform: translateY(0);
+        box-shadow: -4px 0 20px rgba(73, 197, 182, 0.25);
+        visibility: visible;
+    }
+    .menu-btn { 
+        display: flex;
+    }
+
+    .menu-btn.active {
+        translate: 0 100px;
+    }
+
+    .grid-container{
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 50px;
+        grid-template-areas: 
+            "main"
+            "footer";
+    }
+
+
+}
+
 @media (max-width: 768px) {
     .grid-container > .header {
         box-shadow: none;
@@ -146,8 +196,6 @@ body {
         z-index: 5;
         border-radius: 12px 0 0 12px;
         transform: translateX(100%);
-        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-                    visibility 0.35s;
         visibility: hidden;
     }
 
@@ -166,5 +214,6 @@ body {
     }
 
     .menu-btn { display: flex; }
+    .menu-btn.active {translate: 0;}
     .footer p { font-size: x-small; }
 }

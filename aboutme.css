@@ -1,0 +1,9 @@
+.main > .aboutME {
+    height: 100%;
+    display: flex;
+    padding-left: 20px;
+    padding-top: 50px;
+    flex-direction: column;
+    text-align: left;
+    justify-content: left;
+}
