@@ -39,17 +39,19 @@
 
                 <form class="form-grid">
                     <h3>ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</h3>
-                    <input type="text" class="fname" placeholder="Όνομα" required>
+                    <input type="text" class="fname" placeholder="Όνομα" required >
                     <input type="text" class="lname" placeholder="Επίθετο" required>
                     <input type="text" class="country" placeholder="Χώρα" required>
-                    <input type="text" class="email" placeholder="mail" required>
+                    <input type="email" class="email" placeholder="mail" required>
                     <div class="Utext-wrap">
-                        <textarea class="Utext" placeholder="Γράψτε" maxlength="100" required></textarea>
+                        <textarea class="Utext" placeholder="Γράψτε" maxlength="100"  required></textarea>
                         <span class="counter">0 / 100</span>
                     </div>
                     <button type="submit">ΥΠΟΒΟΛΗ</button>
-                    <span class="success" aria-live="polite">✓</span>  
-                    
+                    <div class="success">
+                        <span aria-live="polite">✓</span>
+                        <p>Το μήνυμα σας στάλθηκε με επιτυχία</p>  
+                    </div>
                 </form>
             </div>
 

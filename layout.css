@@ -1,5 +1,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
 
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -47,11 +52,86 @@ body {
     transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
         visibility 0.35s;
 }
-.main {grid-area: main;}
+.main {
+    grid-area: main;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background-color: var(--dark);
+    background-image: radial-gradient(rgba(73, 197, 182, 0.18) 1px, transparent 1px);
+    background-size: 22px 22px;
+    padding-top: 100px;
+}
+
+.main > h1,
+.main > h2,
+.main > p,
+.main > ul {
+    width: min(100% - 60px, 800px);
+    margin-inline: auto;
+    text-align: left;
+}
+
+.main > h1 {
+    margin-block: 0 0.3rem;
+    font-size: 2.4rem;
+    color: var(--accent);
+}
+
+.main > h2 {
+    margin-block: 0 1.2rem;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.main > h2::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 0.6rem;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.main > p,
+.main > ul li {
+    line-height: 1.7;
+    font-size: 1.05rem;
+    color: var(--light);
+}
+
+.main > ul {
+    list-style: none;
+    padding: 0;
+}
+
+.main > ul li {
+    position: relative;
+    padding-left: 1.6rem;
+    margin-bottom: 0.9rem;
+}
+
+.main > ul li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.main > h1,
+.main > h2,
+.main > p,
+.main > ul {
+    animation: fadeUp 0.6s ease both;
+}
+
+.main > :nth-child(2) { animation-delay: 0.1s; }
+.main > :nth-child(3) { animation-delay: 0.2s; }
+.main > :nth-child(4) { animation-delay: 0.3s; }
 
 .footer {grid-area: footer;}
 
-.grid-container > * {
+.grid-container > *:not(.main) {
     background-color: var(--dark);
     border: 1px solid var(--accent);
     border-radius: 12px;
@@ -215,5 +295,8 @@ body {
 
     .menu-btn { display: flex; }
     .menu-btn.active {translate: 0;}
-    .footer p { font-size: x-small; }
+    .footer p { font-size: x-small;}
+    .main > h1 { font-size: 1.9rem; }
+    .main > h2 { font-size: 1.2rem; }
+    .main > p, .main ul li{ font-size: 0.9rem; }
 }

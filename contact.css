@@ -5,7 +5,7 @@
     grid-template-areas: 
         "contact contact"
         "info form";
-    padding: 50px;
+    padding: 0 50px 50px 50px;
     text-align: left;
     align-items: start;
     column-gap: 4rem;
@@ -20,6 +20,7 @@
     margin: 0;
     text-align: left;
     padding-left: 10px;
+    color: var(--accent);
 }
 
 .information {
@@ -32,16 +33,18 @@
 .form-grid h3 {
     margin: 0 0 1rem;
     text-align: left;
-    font-size: 1.5rem;
+    color: var(--accent);
 }
 
 .information p {
-    margin: 0 0 1rem;
-    text-align: left;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    color: var(--light);
 }
 
 
 .form-grid{
+    position: relative;
     grid-area: form;
     display: grid;
     width: 100%;
@@ -52,7 +55,7 @@
         "name lastName"
         "country email"
         "Utext Utext"
-        "submit span";
+        "submit .";
     gap: 1rem;
 }
 
@@ -62,6 +65,7 @@
     border-radius: 0;
     background-color: unset;
     border: 1px solid var(--light);
+    border-radius: 5px;
     color: var(--light);
     height: 30px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
@@ -82,6 +86,7 @@
     font-size: 0.8rem;
     opacity: 0.7;
     pointer-events: none;
+    color: var(--light);
 
 }
 
@@ -117,29 +122,47 @@ form button { grid-area: submit; }
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-.form-grid span {grid-area: span;}
+
 
 .form-grid .success {
-    grid-area: span;
-    align-self: center;
-    justify-self: start;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 2px solid #4ade80;
+    position: absolute;
+    top: 50%;
+    left: 50%;
     color: #4ade80;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+    transition: opacity 4s ease, transform 0.3s ease;
+}
+
+.success span{
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1rem;
-    opacity: 0;
-    transform: scale(0.5);
-    transition: opacity 0.3s ease, transform 0.3s ease;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #4ade80;
+    color: #4ade80;
+    font-size: 2rem;
 }
 
 .form-grid .success.show {
     opacity: 1;
-    transform: scale(1);
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+.form-grid > *:not(.success) {
+    transition: opacity 3s ease;
+}
+
+.form-grid.sent > *:not(.success) {
+    opacity: 0;
+    pointer-events: none;
 }
 
 
@@ -155,6 +178,23 @@ form button { grid-area: submit; }
 }
 
 
+.information h2::after,
+.form-grid h3::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-top: 0.6rem;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.contact-grid > * {
+    animation: fadeUp 0.6s ease both;
+}
+
+.contact-grid > :nth-child(2) { animation-delay: 0.1s; }
+.contact-grid > :nth-child(3) { animation-delay: 0.2s; }
 
 @media (max-width:768px){
     .contact-grid{
@@ -166,9 +206,13 @@ form button { grid-area: submit; }
             "form";
     }
 
+    .contact-grid h1 {font-size: 1.9rem;}
+    .contact-grid h2 {font-size: 1.2;}
+    .contact-grid p {font-size: 0.9;}
+
     .form-grid{
         grid-template-columns: 1fr;
-        grid-template-rows: auto auto auto auto auto auto auto auto;
+        grid-template-rows: auto auto auto auto auto auto auto;
         grid-template-areas: 
             "Stext"
             "name"
@@ -176,7 +220,6 @@ form button { grid-area: submit; }
             "country"
             "email"
             "Utext"
-            "submit"
-            "span";
+            "submit";
     }
 }

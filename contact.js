@@ -15,9 +15,11 @@ form.addEventListener('submit', (e) => {
     success.classList.toggle('show', allValid);
 
     if (allValid) {
+
         // εδώ θα στέλνατε τα δεδομένα στον server, αν υπήρχε
         form.reset();
-        setTimeout(() => success.classList.remove('show'), 3000);
+        updateCounter();
+        form.classList.add('sent');
     }
 });
 
@@ -32,3 +34,4 @@ function updateCounter(){
 }
 
 textarea.addEventListener('input', updateCounter);
+
