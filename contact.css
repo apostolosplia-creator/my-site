@@ -59,8 +59,8 @@
     gap: 1rem;
 }
 
-.form-grid > input,
-.form-grid > button,
+.form-grid input,
+.form-grid button,
 .form-grid textarea {
     border-radius: 0;
     background-color: unset;
@@ -71,6 +71,10 @@
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
     font-family: inherit;
     padding: 0 0.5rem;
+}
+
+.form-grid input {
+    width: 100%;
 }
 
 .Utext-wrap {
@@ -102,19 +106,21 @@
 
 .form-grid h3 {grid-area: Stext;}
 
-.fname {grid-area: name;}
+.fname {grid-area: name; position: relative;}
 
-.lname {grid-area: lastName;}
+.lname {grid-area: lastName; position: relative;}
 
-.country {grid-area: country;}
+.country {grid-area: country; position: relative;}
 
-.email {grid-area: email;}
+.email {grid-area: email; position: relative;}
 
 form button { grid-area: submit; }
 
 .form-grid > *:focus {
     outline: none;
 }
+
+input:focus {outline: none;}
 
 .form-grid > button:hover {
     cursor: pointer;
@@ -187,6 +193,8 @@ form button { grid-area: submit; }
     margin-top: 0.6rem;
     background: var(--accent);
     border-radius: 2px;
+    animation: fadeRight 1s ease both;
+
 }
 
 .contact-grid > * {
@@ -195,6 +203,38 @@ form button { grid-area: submit; }
 
 .contact-grid > :nth-child(2) { animation-delay: 0.1s; }
 .contact-grid > :nth-child(3) { animation-delay: 0.2s; }
+
+input.valid, textarea.valid {
+    background-color: #052E16;
+    border: 2px solid #22C55E;
+}
+
+input.inValid, textarea.inValid {
+    background-color: #450A0A;
+    border: 2px solid #EF4444;
+}
+
+
+.focus-guide-box {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 240px;
+    max-width: 320px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #1f242d;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e6edf3;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    z-index: 20;
+    font-size: 0.875rem;
+}
+
+.focus-guide-box.is-open {
+    display: block;
+}
 
 @media (max-width:768px){
     .contact-grid{

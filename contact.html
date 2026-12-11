@@ -7,6 +7,8 @@
 
     <title>Επικοινωνία</title>
 
+    <link rel="icon" href="data:,">
+
     <link rel="stylesheet" href="layout.css">
     <link rel="stylesheet" href="contact.css">
     <script src="layout.js" defer></script>
@@ -39,12 +41,25 @@
 
                 <form class="form-grid">
                     <h3>ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</h3>
-                    <input type="text" class="fname" placeholder="Όνομα" required >
-                    <input type="text" class="lname" placeholder="Επίθετο" required>
-                    <input type="text" class="country" placeholder="Χώρα" required>
-                    <input type="email" class="email" placeholder="mail" required>
+                    <div class="fname">
+                        <input id="firstName" type="text"  placeholder="Όνομα" oninput="validateField(this, 'err-first', 'text')" onblur="finalCheckName(this)" required >
+                        <span id="err-first" class="hint"></span>
+                    </div>
+                    <div class="lname">
+                        <input id="lastName" type="text"  placeholder="Επίθετο" oninput="validateField(this, 'err-last', 'text')" onblur="finalCheckName(this)" required>
+                        <span id="err-last" class="hint"></span>
+                    </div>
+                    <div class="country">
+                        <input id="countryy" type="text"  placeholder="Χώρα" oninput="validateField(this, 'err-country', 'text')" onblur="finalCheckName(this)" required>
+                        <span id="err-country" class="hint"></span>
+                    </div>
+                    <div class="email">
+                        <input id="mail" type="email"  placeholder="mail" oninput="validateField(this, 'err-email', 'email')" onblur="finalCheckMail(this)" required>
+                        <span id="err-email" class="hint"></span>
+                    </div>
+                    
                     <div class="Utext-wrap">
-                        <textarea class="Utext" placeholder="Γράψτε" maxlength="100"  required></textarea>
+                        <textarea class="Utext" placeholder="Γράψτε" maxlength="100" onblur="textareaCheck(this)" required></textarea>
                         <span class="counter">0 / 100</span>
                     </div>
                     <button type="submit">ΥΠΟΒΟΛΗ</button>
