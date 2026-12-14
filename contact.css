@@ -271,6 +271,7 @@ input.inValid, textarea.inValid {
     .contact-grid h2 {font-size: 1.2;}
     .contact-grid p {font-size: 0.9;}
     .contact-grid input {font-size: 16px;}
+    .contact-grid textarea {font-size: 16px; }
 
     .form-grid{
         grid-template-columns: 1fr;
