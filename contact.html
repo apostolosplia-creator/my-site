@@ -42,24 +42,77 @@
                 <form class="form-grid">
                     <h3>ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</h3>
                     <div class="fname">
-                        <input id="firstName" type="text"  placeholder="Όνομα" oninput="validateField(this, 'err-first', 'text')" onblur="finalCheckName(this)" required >
-                        <span id="err-first" class="hint"></span>
+                        <input id="firstName" type="text"  placeholder="Όνομα" required >
+                        <span id="err-first" class="focus-guide-box">
+                            <ul>
+                                <li>Λατινικά</li>
+                                <li>1ο κεφαλαίο</li>
+                            </ul>
+                        </span>
                     </div>
                     <div class="lname">
-                        <input id="lastName" type="text"  placeholder="Επίθετο" oninput="validateField(this, 'err-last', 'text')" onblur="finalCheckName(this)" required>
-                        <span id="err-last" class="hint"></span>
+                        <input id="lastName" type="text"  placeholder="Επίθετο" required>
+                        <span id="err-last" class="focus-guide-box">
+                            <ul>
+                                <li>Λατινικά</li>
+                                <li>1ο κεφαλαίο</li>
+                            </ul>
+                        </span>
                     </div>
                     <div class="country">
-                        <input id="countryy" type="text"  placeholder="Χώρα" oninput="validateField(this, 'err-country', 'text')" onblur="finalCheckName(this)" required>
-                        <span id="err-country" class="hint"></span>
+                        <input list="countries" id="country" placeholder="Χώρα">
+                        <datalist id="countries">
+                            <option value="">-- Επίλεξε χώρα --</option>
+                            <option value="GR">Ελλάδα</option>
+                            <option value="CY">Κύπρος</option>
+                            <option value="AL">Αλβανία</option>
+                            <option value="BG">Βουλγαρία</option>
+                            <option value="MK">Βόρεια Μακεδονία</option>
+                            <option value="RS">Σερβία</option>
+                            <option value="TR">Τουρκία</option>
+                            <option value="IT">Ιταλία</option>
+                            <option value="DE">Γερμανία</option>
+                            <option value="FR">Γαλλία</option>
+                            <option value="ES">Ισπανία</option>
+                            <option value="PT">Πορτογαλία</option>
+                            <option value="GB">Ηνωμένο Βασίλειο</option>
+                            <option value="IE">Ιρλανδία</option>
+                            <option value="NL">Ολλανδία</option>
+                            <option value="BE">Βέλγιο</option>
+                            <option value="CH">Ελβετία</option>
+                            <option value="AT">Αυστρία</option>
+                            <option value="PL">Πολωνία</option>
+                            <option value="RO">Ρουμανία</option>
+                            <option value="SE">Σουηδία</option>
+                            <option value="NO">Νορβηγία</option>
+                            <option value="DK">Δανία</option>
+                            <option value="FI">Φινλανδία</option>
+                            <option value="US">Ηνωμένες Πολιτείες</option>
+                            <option value="CA">Καναδάς</option>
+                            <option value="BR">Βραζιλία</option>
+                            <option value="AR">Αργεντινή</option>
+                            <option value="MX">Μεξικό</option>
+                            <option value="JP">Ιαπωνία</option>
+                            <option value="CN">Κίνα</option>
+                            <option value="IN">Ινδία</option>
+                            <option value="AU">Αυστραλία</option>
+                            <option value="EG">Αίγυπτος</option>
+                            <option value="ZA">Νότια Αφρική</option>
+                            <option value="">Άλλο</option>
+                        </datalist>
+                        <span id="err-country" class="focus-guide-box"></span>
                     </div>
                     <div class="email">
-                        <input id="mail" type="email"  placeholder="mail" oninput="validateField(this, 'err-email', 'email')" onblur="finalCheckMail(this)" required>
-                        <span id="err-email" class="hint"></span>
+                        <input id="mail" type="email"  placeholder="mail" required>
+                        <span id="err-email" class="focus-guide-box">
+                            <ul>
+                                <li>name@domain.gr</li>
+                            </ul>
+                        </span>
                     </div>
                     
                     <div class="Utext-wrap">
-                        <textarea class="Utext" placeholder="Γράψτε" maxlength="100" onblur="textareaCheck(this)" required></textarea>
+                        <textarea  id="myText" class="Utext" placeholder="Γράψτε" maxlength="100" required></textarea>
                         <span class="counter">0 / 100</span>
                     </div>
                     <button type="submit">ΥΠΟΒΟΛΗ</button>

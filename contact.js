@@ -35,168 +35,94 @@ function updateCounter(){
 
 textarea.addEventListener('input', updateCounter);
 
+const fname_input = document.getElementById('firstName');
+const lname_input = document.getElementById('lastName');
+const country_input = document.getElementById('country');
+const mail_input = document.getElementById('mail');
 
+function openClose_guide_box(err_id){
+    const box = document.getElementById(err_id);
+    box.classList.toggle('is-open');
+}
+
+fname_input.addEventListener('focus', ()=> openClose_guide_box('err-first'));
+lname_input.addEventListener('focus', ()=> openClose_guide_box('err-last'));
+mail_input.addEventListener('focus', ()=> openClose_guide_box('err-email'));
+
+fname_input.addEventListener('blur', ()=> openClose_guide_box('err-first'));
+lname_input.addEventListener('blur', ()=> openClose_guide_box('err-last'));
+mail_input.addEventListener('blur', ()=> openClose_guide_box('err-email'));
 
 const name_lastName_regex = /^[A-Z][a-z]+$/;
 const mail_regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-const name_typing_regex = /^[A-Z][a-z]*$/;
-const mail_typing_regex = /^[^\s@]+(?:@[^\s@.]*(?:\.[^\s@.]*)?)?$/
-
-function checkValue(value, type) {
-    if (value === "") {
-        return false;
-    }
-
-    if (type === "email") {
-        return mail_regex.test(value) || mail_typing_regex.test(value);
-    }
-
-    if (type === "text") {
-        return name_lastName_regex.test(value) || name_typing_regex.test(value);
-    }
-
-    return false;
-}
-
-function validateField(el, errorId, type) {
+function typeCheck(type){
     
-    const isValid = checkValue(el.value, type);
-    
-    if (isValid) {
-        el.classList.add("valid");
-        el.classList.remove("inValid"); 
-    } else {
-        el.classList.add("inValid");
-        el.classList.remove("valid");
+    if(type === "name"){
+        return name_lastName_regex;
+    }
+    if(type === "mail"){
+        return mail_regex;
     }
 }
 
-function finalCheckMail(el){
-    if (el.value.length === 0){
-            el.classList.remove("inValid");
-            el.classList.remove("valid");
-        return;
-    }
-
-    const isValid = mail_regex.test(el.value);
-    if (isValid) {
-        el.classList.add("valid");
-        el.classList.remove("inValid");
-    } else {
-        el.classList.add("inValid");
-        el.classList.remove("valid");
-    }
-}
-
-function finalCheckName(el){
-    if (el.value.length === 0){
-            el.classList.remove("inValid");
-            el.classList.remove("valid");
-        return;
-    }
-
-
-
-    const isValid = name_lastName_regex.test(el.value);
-    if (isValid) {
-        el.classList.add("valid");
-        el.classList.remove("inValid");
-    } else {
-        el.classList.add("inValid");
-        el.classList.remove("valid");
-    }
-}
-
-function textareaCheck(el){
-    el.classList.remove("inValid");
-    el.classList.remove("valid");
-    if (el.value.length != 0){
-        if (el.value.length > 1) {
-            el.classList.add("valid");
+function colorValidatorBlur(el,type){
+    el.classList.remove('valid');
+    el.classList.remove('inValid');
+    if(el.value.trim() > ""){
+        const val = typeCheck(type);
+        if(val.test(el.value)){
+            el.classList.add('valid');
         }
         else {
-            el.classList.add("inValid");
+            el.classList.add('inValid');
+        }
+    }
+}
+function colorValidatorInput(el,type){
+    el.classList.remove('valid');
+    el.classList.remove('inValid');
+    if(el.value.trim() > ""){
+        const val = typeCheck(type);
+        if(val.test(el.value)){
+            el.classList.add('valid');
         }
     }
 }
 
-    // const isValid = checkValue(el.value,type);
-    // if (isValid) {
-    //     el.classList.add('valid');
-    //     el.classList.remove('inValid');
-    // }
-    // else {
-    //     el.classList.add('inValid');
-    //     el.classList.remove('valid');
-    // }
+fname_input.addEventListener('blur', ()=> colorValidatorBlur(fname_input,"name"));
+lname_input.addEventListener('blur', ()=> colorValidatorBlur(lname_input, "name"));
+mail_input.addEventListener('blur', ()=> colorValidatorBlur(mail_input, "mail"));
 
-function getOrCreateFocusBox(el) {
-    const parent = el.parentElement;
-    let box = parent.querySelector(".focus-guide-box");
+fname_input.addEventListener('input', ()=> colorValidatorInput(fname_input,"name"));
+lname_input.addEventListener('input', ()=> colorValidatorInput(lname_input, "name"));
+mail_input.addEventListener('input', ()=> colorValidatorInput(mail_input, "mail"));
 
-    if (!box) {
-        box = document.createElement("div");
-        box.className = "focus-guide-box";
-        box.setAttribute("role", "status");
-        parent.appendChild(box);
+
+country_input.addEventListener('blur', () => {
+    country_input.classList.remove('valid', 'invalid');
+    if (country_input.value !== "") {
+      country_input.classList.add('valid');
     }
-    return box;
-}
-
-function openFocusBox(el, htmlContent) {
-    const box = getOrCreateFocusBox(el);
-    box.innerHTML = htmlContent;
-    box.classList.add("is-open");
-}
-
-function closeFocusBox(el) {
-    const box = el.parentElement.querySelector(".focus-guide-box");
-    if (box) {
-        box.classList.remove("is-open");
+});
+country_input.addEventListener('input', () => {
+    country_input.classList.remove('valid', 'invalid');
+    if (country_input.value > "") {
+      country_input.classList.add('valid');
     }
-}
+});
 
-document.addEventListener("DOMContentLoaded", () => {
-    const fields = [
-        { el: document.getElementById("firstName"), type: "text" },
-        { el: document.getElementById("lastName"), type: "text" },
-        { el: document.getElementById("countryy"), type: "text" },
-        { el: document.getElementById("mail"), type: "email" }
-    ];
+const text = document.getElementById('myText');
 
-    fields.forEach(({ el, type }) => {
-        if (!el) return;
-        if (type === "text"){
-            el.addEventListener("focus", () => {
-                openFocusBox(el, 
-                    `<ul>
-                        <li>Κεφαλαιο γραμμα</li>
-                        <li>μικρο γραμμα επειτα</li>
-                    </ul>`
-                );
-            });
-        }else if (type === "email"){
-            el.addEventListener("focus", () => {
-                openFocusBox(el, 
-                    `<ul>
-                        <li>name@example.com</li>
-                    </ul>`
-                );
-            });
-        }
-            
-
-        el.addEventListener("input", () => {
-            openFocusBox(el, `<p>Τρέχουσα τιμή: ${el.value}</p>`);
-        });
-
-        el.addEventListener("blur", () => {
-            closeFocusBox(el);
-        });
-    });
-});    
-
+text.addEventListener('blur', ()=>{
+    text.classList.remove('valid', 'invalid');
+    if(text.value !== ""){
+        text.classList.add('valid');
+    }
+});
+text.addEventListener('focus', ()=>{
+    text.classList.remove('valid', 'invalid');
+});
 
 
 

@@ -1,3 +1,8 @@
+@keyframes fadeUpp {
+    from { opacity: 0; transform: translateY(2px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr 1.4fr;
@@ -61,7 +66,8 @@
 
 .form-grid input,
 .form-grid button,
-.form-grid textarea {
+.form-grid textarea,
+.form-grid select {
     border-radius: 0;
     background-color: unset;
     border: 1px solid var(--light);
@@ -73,7 +79,8 @@
     padding: 0 0.5rem;
 }
 
-.form-grid input {
+.form-grid input,
+.form-grid select {
     width: 100%;
 }
 
@@ -132,38 +139,42 @@ input:focus {outline: none;}
 
 .form-grid .success {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 40%;
+    left: 15%;
     color: #4ade80;
-    display: flex;
+    display: none;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.5);
-    transition: opacity 4s ease, transform 0.3s ease;
+    gap: 10px;
+    ;
 }
 
 .success span{
     display: flex;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
     width: 60px;
     height: 60px;
+    padding: 0;
     border-radius: 50%;
     border: 2px solid #4ade80;
+    background-color: var(--darker);
     color: #4ade80;
     font-size: 2rem;
+    flex-shrink: 0;
 }
 
 .form-grid .success.show {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+    display: flex;
+    animation: fadeUpp 2s ease both;
+    
 }
 
 
 .form-grid > *:not(.success) {
-    transition: opacity 3s ease;
+    transition: opacity 1s ease;
 }
 
 .form-grid.sent > *:not(.success) {
@@ -234,6 +245,16 @@ input.inValid, textarea.inValid {
 
 .focus-guide-box.is-open {
     display: block;
+    animation: fadeUpp 0.3s ease both;
+}
+
+.focus-guide-box ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.focus-guide-box li {
+  text-align: left;
 }
 
 @media (max-width:768px){
@@ -249,6 +270,7 @@ input.inValid, textarea.inValid {
     .contact-grid h1 {font-size: 1.9rem;}
     .contact-grid h2 {font-size: 1.2;}
     .contact-grid p {font-size: 0.9;}
+    .contact-grid input {font-size: 16px;}
 
     .form-grid{
         grid-template-columns: 1fr;
