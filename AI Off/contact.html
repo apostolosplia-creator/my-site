@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1a1a">
+
+    <title>Επικοινωνία</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="contact.css">
+    <script src="layout.js" defer></script>
+    <script src="contact.js" defer></script>
+
+</head>
+<body>
+    
+    <div class="grid-container">
+        <nav class="header">
+            <a href="index.html">Αρχική</a>
+            <a href="studies.html">Σπουδές</a>
+            <a href="interests.html">Ενδιαφέροντα</a>
+            <a href="goals.html">Στόχοι</a>
+            <a href="contact.html" class="active">Επικοινωνία</a>
+            <a href="AI_MODE.html">AI MODE</a>
+        </nav>
+
+        <div class="main">
+            
+            <div class="contact-grid">
+
+                <h1 class="title">ΕΠΙΚΟΙΝΩΝΙΑ</h1>
+
+                <div class="information">
+                    <h2>ΠΛΗΡΟΦΟΡΙΕΣ</h2>
+                    <p>Όνομα: Απόστολος</p>
+                    <p>Επίθετο: Πλιάκος</p>
+                    <p>email: <a href="mailto:apospla2@ihu.gr" class="mail-link">aposplia2@ihu.gr</a></p>
+                </div>
+
+                <form class="form-grid">
+                    <h3>ΦΟΡΜΑ ΕΠΙΚΟΙΝΩΝΙΑΣ</h3>
+                    <div class="fname">
+                        <input id="firstName" type="text"  placeholder="Όνομα" required >
+                        <span id="err-first" class="focus-guide-box">
+                            <ul>
+                                <li>Λατινικά</li>
+                                <li>1ο κεφαλαίο</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="lname">
+                        <input id="lastName" type="text"  placeholder="Επίθετο" required>
+                        <span id="err-last" class="focus-guide-box">
+                            <ul>
+                                <li>Λατινικά</li>
+                                <li>1ο κεφαλαίο</li>
+                            </ul>
+                        </span>
+                    </div>
+                    <div class="country">
+                        <input list="countries" id="country" placeholder="Χώρα">
+                        <datalist id="countries">
+                            <option value="">-- Επίλεξε χώρα --</option>
+                            <option value="GR">Ελλάδα</option>
+                            <option value="CY">Κύπρος</option>
+                            <option value="AL">Αλβανία</option>
+                            <option value="BG">Βουλγαρία</option>
+                            <option value="MK">Βόρεια Μακεδονία</option>
+                            <option value="RS">Σερβία</option>
+                            <option value="TR">Τουρκία</option>
+                            <option value="IT">Ιταλία</option>
+                            <option value="DE">Γερμανία</option>
+                            <option value="FR">Γαλλία</option>
+                            <option value="ES">Ισπανία</option>
+                            <option value="PT">Πορτογαλία</option>
+                            <option value="GB">Ηνωμένο Βασίλειο</option>
+                            <option value="IE">Ιρλανδία</option>
+                            <option value="NL">Ολλανδία</option>
+                            <option value="BE">Βέλγιο</option>
+                            <option value="CH">Ελβετία</option>
+                            <option value="AT">Αυστρία</option>
+                            <option value="PL">Πολωνία</option>
+                            <option value="RO">Ρουμανία</option>
+                            <option value="SE">Σουηδία</option>
+                            <option value="NO">Νορβηγία</option>
+                            <option value="DK">Δανία</option>
+                            <option value="FI">Φινλανδία</option>
+                            <option value="US">Ηνωμένες Πολιτείες</option>
+                            <option value="CA">Καναδάς</option>
+                            <option value="BR">Βραζιλία</option>
+                            <option value="AR">Αργεντινή</option>
+                            <option value="MX">Μεξικό</option>
+                            <option value="JP">Ιαπωνία</option>
+                            <option value="CN">Κίνα</option>
+                            <option value="IN">Ινδία</option>
+                            <option value="AU">Αυστραλία</option>
+                            <option value="EG">Αίγυπτος</option>
+                            <option value="ZA">Νότια Αφρική</option>
+                            <option value="">Άλλο</option>
+                        </datalist>
+                        <span id="err-country" class="focus-guide-box"></span>
+                    </div>
+                    <div class="email">
+                        <input id="mail" type="email"  placeholder="mail" required>
+                        <span id="err-email" class="focus-guide-box">
+                            <ul>
+                                <li>name@domain.gr</li>
+                            </ul>
+                        </span>
+                    </div>
+                    
+                    <div class="Utext-wrap">
+                        <textarea  id="myText" class="Utext" placeholder="Γράψτε" maxlength="100" required></textarea>
+                        <span class="counter">0 / 100</span>
+                    </div>
+                    <button type="submit">ΥΠΟΒΟΛΗ</button>
+                    <div class="success">
+                        <span aria-live="polite">✓</span>
+                        <p>Το μήνυμα σας στάλθηκε με επιτυχία</p>  
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Απόστολος Πλιάκος | Εργασία στο πλαίσιο του μαθήματος Γλώσσες & Τεχνολογίες Ιστού</p>
+        </div>
+    </div>
+
+    <button class="menu-btn" aria-label="Μενού" aria-expanded="false">
+        <span class="spans">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+        <span class="menu-text">Menu</span>
+    </button>
+
+
+
+</body>
+</html>
