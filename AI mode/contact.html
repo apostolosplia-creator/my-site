@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Επικοινωνία | Aπόστολος Πλιάκος – ΔΙΠΑΕ</title>
+<meta name="description" content="Προσωπική σελίδα φοιτητή του Τμήματος Μηχανικών Πληροφορικής και Ηλεκτρονικών Συστημάτων, ΔΙΠΑΕ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap&subset=greek" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ai-banner"><span>✦ AI-only έκδοση (1 prompt)</span><a href="../AI Off/index.html">Μετάβαση στην κανονική έκδοση</a></div>
+<header class="nav"><div class="nav-in"><a class="logo" href="index.html">Α. Πλιάκος</a><nav aria-label="Κύριο μενού"><ul><li><a href="index.html">Αρχική</a></li><li><a href="studies.html">Σπουδές</a></li><li><a href="interests.html">Ενδιαφέροντα</a></li><li><a href="goals.html">Στόχοι</a></li><li><a href="contact.html" class="active" aria-current="page">Επικοινωνία</a></li></ul></nav></div></header>
+<main>
+<h1>Επικοινωνία</h1>
+<p class="lead">Για συνεργασίες, ερωτήσεις ή απλώς ένα γεια. Όλα τα πεδία είναι υποχρεωτικά.</p>
+<form id="contact-form" novalidate>
+<div><label for="name_">Όνομα</label><input type="text" id="name_" name="name_" autocomplete="name" aria-describedby="err-name"><p class="err" id="err-name" role="alert"></p></div>
+<div><label for="email">Email</label><input type="text" id="email" name="email" autocomplete="email" aria-describedby="err-email"><p class="err" id="err-email" role="alert"></p></div>
+<div><label for="message">Μήνυμα (έως 100 χαρακτήρες)</label><textarea id="message" name="message" aria-describedby="err-msg counter"></textarea><div class="counter" id="counter" aria-live="polite">0/100</div><p class="err" id="err-msg" role="alert"></p></div>
+<p class="err" id="form-error" role="alert"></p>
+<div><button class="btn" type="submit">Αποστολή</button></div>
+</form>
+</main>
+<footer>© 2026 Aπόστολος Πλιάκος · Διεθνές Πανεπιστήμιο της Ελλάδος · Δημιουργήθηκε αποκλειστικά με AI από ένα μόνο prompt</footer>
+<script src="script.js"></script>
+</body>
+</html>
