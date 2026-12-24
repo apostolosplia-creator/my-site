@@ -1,0 +1,100 @@
+.prompt {
+    display: none;
+    position: relative;
+    padding: 1.8rem 2rem;
+    margin-block: 3rem 2.5rem;
+    border: 2px solid var(--accentLighter);
+    border-radius: 12px;
+    box-shadow:
+        0 0 8px rgba(73, 197, 182, 0.35),
+        0 0 20px rgba(73, 197, 182, 0.15);
+
+}
+
+.prompt::before{
+    position: absolute;
+    content: "\201C";
+    top: -40px;
+    left: -10px;
+    font-size: 4rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+    color: var(--accentLighter);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.prompt::after{
+    position: absolute;
+    content: "\201C";
+    rotate: 180deg;
+    bottom: -40px;
+    right: -15px;
+    font-size: 4rem;
+    font-family: Georgia, serif;
+    line-height: 1;
+    color: var(--accentLighter);
+    pointer-events: none;
+    z-index: 2;    
+
+}
+
+.prompt-show{
+    width: fit-content;
+    margin-inline: max(30px, calc((100% - 800px) / 2)) auto;
+    cursor: pointer;
+    text-decoration: underline;
+    user-select: none;
+    transition: color 0.2s;
+
+}
+.prompt-show:hover,
+.prompt-show:focus-visible {
+    color: var(--accent);
+    outline: none;
+}
+
+.prompt > :first-child { margin-top: 0; }
+.prompt > :last-child  { margin-bottom: 0; }
+.prompt > p { margin-block: 0 1rem; }
+
+.prompt ol {
+    margin: 0;
+    padding-left: 1.4rem;
+}
+
+.prompt ol > li { margin-bottom: 1rem; }
+.prompt ol > li:last-child { margin-bottom: 0; }
+
+
+.prompt li > p { margin: 0 0 0.5rem; }
+
+.prompt li ul {
+    margin: 0;
+    padding-left: 1.2rem;
+}
+
+.prompt li ul li { margin-bottom: 0.4rem; }
+
+.ai-a{
+    display: block;
+    font-size: larger;
+    width: fit-content;
+    margin: 1.5rem auto 0;
+    text-decoration: none;
+    color: var(--light);
+    transition: color 0.2s, scale 0.2s;
+    animation: fadeUp 0.6s ease both;    
+    background: linear-gradient(135deg,#6d5ef0,#22b8e6);
+    border-radius: 99px;
+    padding: 6.4px 14.4px;
+}
+
+.hand {
+    display: block;
+    width: fit-content;
+    margin: 0.5rem auto 0;
+    font-size: 2rem;
+    animation: fadeUp 0.6s ease both;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+}

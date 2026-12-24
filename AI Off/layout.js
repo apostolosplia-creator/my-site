@@ -21,23 +21,13 @@ document.addEventListener('click', (e) => {
 
 document.querySelectorAll('.main > *, .main > ul > li').forEach((el,i) => el.style.setProperty('--i',i));
 
+const topBar = document.querySelector('.behind-menu');
+ if(topBar){
+    window.addEventListener('scroll', ()=> {
+        topBar.classList.toggle('show', window.scrollY> 40);
+    });
+ }
 
+ 
+ 
 
-
-const showPrompt = document.querySelector('.prompt-show');
-const myP = document.querySelector('.prompt');
-
-let i = true;
-
-showPrompt.addEventListener('click', ()=> {
-    if(i){
-        myP.style.display = "block";
-        showPrompt.innerHTML = "...Λιγοτερα";
-        i = false;
-    }else{
-        myP.style.display = "none";
-        showPrompt.innerHTML = "...Δες το prompt"
-        i = true;
-    }
-
-});

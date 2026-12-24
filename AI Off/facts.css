@@ -1,0 +1,116 @@
+.cards {
+    position: relative;
+    display: flex;
+    width: min(100% - 32px, 800px); 
+    margin: 100px auto 80px;
+    animation: fadeUp 0.6s ease both;
+}
+
+.cards > * {
+    flex: 0 0 80%;
+    display: flex;
+    height: 280px;
+    padding: 1rem clamp(0.8rem, 3vw, 1.8rem);
+    overflow-y: auto;                
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background-color: var(--dark);
+    color: var(--softWhite);
+    text-align: center;
+    font-size: clamp(0.82rem, 0.75rem + 0.4vw, 1rem);
+    line-height: 1.55;
+    transition: transform 1s ease;
+}
+
+
+.cards > * > p {
+    margin: auto;
+}
+
+.cards > *.afterTrans {
+    transition: none;
+}
+
+.cards > :nth-child(1),
+.cards > :nth-child(3) {
+    transform: scale(0.9);
+    cursor: pointer;
+}
+
+.cards > :nth-child(2) {
+    margin-inline: -70%;
+    z-index: 1;
+}
+
+.cards > :nth-child(1).selected {
+    z-index: 2;
+    transform: translateX(12.5%) scale(1);
+}
+
+.cards > :nth-child(1).slideRight {
+    z-index: 0;
+    transform: translateX(25%) scale(0.9);
+}
+
+.cards > :nth-child(3).selected {
+    z-index: 2;
+    transform: translateX(-12.5%) scale(1);
+}
+
+.cards > :nth-child(3).slideLeft {
+    z-index: 0;
+    transform: translateX(-25%) scale(0.9);
+}
+
+.cards > :nth-child(2).slideRight {
+    transform: translateX(12.5%) scale(0.9);
+}
+
+.cards > :nth-child(2).slideLeft {
+    transform: translateX(-12.5%) scale(0.9);
+}
+
+.cards::before,
+.cards::after {
+    position: absolute;
+    font-family: Georgia, serif;
+    line-height: 1;
+    color: var(--accentLighter);
+    pointer-events: none;
+}
+
+.cards::before {
+    content: "\201C  Ήξερες ότι…";
+    bottom: calc(100% + 12px);
+    left: 10%;
+    font-size: 1.4rem;
+}
+
+.cards::after {
+    content: "\201D";
+    top: calc(100% + 8px);
+    right: 10%;
+    font-size: 2.5rem;
+}
+
+.divider {
+    width: min(100% - 60px, 800px);
+    height: 1px;
+    margin: 3rem auto 0;
+    border: none;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+@media (max-width: 600px) {
+    .cards > * {
+        height: 420px;
+    }
+}
+.main {
+    min-width: 0;
+}
+
+.cards {
+    animation: fadeUp 0.6s ease both;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+}

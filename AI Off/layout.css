@@ -18,6 +18,8 @@ html {
     background-color: var(--darker);
 }
 
+
+
 :root {
     --light: #ffffff;
     --dark:  #303030;
@@ -84,61 +86,7 @@ body {
     width: min(100% - 60px, 800px);
     margin-inline: auto;
 }
-.prompt {
-    display: none;
-    position: relative;
-    padding: 1.8rem 2rem;
-    margin-block: 3rem 2.5rem;
-    border: 2px solid var(--accentLighter);
-    border-radius: 12px;
-    box-shadow:
-        0 0 8px rgba(73, 197, 182, 0.35),
-        0 0 20px rgba(73, 197, 182, 0.15);
 
-}
-
-.prompt::before{
-    position: absolute;
-    content: "\201C";
-    top: -40px;
-    left: -10px;
-    font-size: 4rem;
-    font-family: Georgia, serif;
-    line-height: 1;
-    color: var(--accentLighter);
-    pointer-events: none;
-    z-index: 2;
-}
-
-.prompt::after{
-    position: absolute;
-    content: "\201C";
-    rotate: 180deg;
-    bottom: -40px;
-    right: -15px;
-    font-size: 4rem;
-    font-family: Georgia, serif;
-    line-height: 1;
-    color: var(--accentLighter);
-    pointer-events: none;
-    z-index: 2;    
-
-}
-
-.prompt-show{
-    width: fit-content;
-    margin-inline: max(30px, calc((100% - 800px) / 2)) auto;
-    cursor: pointer;
-    text-decoration: underline;
-    user-select: none;
-    transition: color 0.2s;
-
-}
-.prompt-show:hover,
-.prompt-show:focus-visible {
-    color: var(--accent);
-    outline: none;
-}
 
 .main h3 {
     color: var(--light);
@@ -220,26 +168,6 @@ body {
     animation: fadeUp 0.6s ease both;
 }
 
-/* .main > :nth-child(2) { animation-delay: 0.1s; }
-.main > :nth-child(3) { animation-delay: 0.2s; }
-.main > :nth-child(4) { animation-delay: 0.3s; }
-.main > :nth-child(5) { animation-delay: 0.4s; }
-.main > :nth-child(6) { animation-delay: 0.5s; }
-.main > :nth-child(7) { animation-delay: 0.6s; }
-.main > :nth-child(8) { animation-delay: 0.7s; }
-.main > ul:nth-of-type(1) > :nth-child(1) { animation-delay: 0.8s; }
-.main > ul:nth-of-type(1) > :nth-child(2) { animation-delay: 0.9s; }
-.main > ul:nth-of-type(1) > :nth-child(3) { animation-delay: 1s; }
-.main > :nth-child(9) { animation-delay: 1.1s; }
-.main > :nth-child(10) { animation-delay: 1.2s; }
-.main > :nth-child(11) { animation-delay: 1.3s; }
-.main > :nth-child(12) { animation-delay: 1.4s; }
-.main > ul:nth-of-type(2) > :nth-child(1) { animation-delay: 1.5s; }
-.main > ul:nth-of-type(2) > :nth-child(2) { animation-delay: 1.6s; }
-.main > :nth-child(13) { animation-delay: 1.7s; } */
-
-
-
 .footer {grid-area: footer;}
 
 .grid-container > *:not(.main) {
@@ -272,18 +200,6 @@ body {
     scale: 1.1;
 }
 
-/* .main a {
-    text-decoration: none;
-    color: var(--light);
-    transition: color 0.2s, scale 0.2s;
-    animation: fadeUp 0.6s ease both ;
-}
-
-.main a:hover {
-    color: var(--accent);
-    scale: 1.1;
-} */
-
 .index-a{
     display: block;
     width: fit-content;
@@ -298,21 +214,6 @@ body {
     color: var(--accent);
     scale: 1.02;
 }
-
-.ai-a{
-    display: block;
-    font-size: larger;
-    width: fit-content;
-    margin: 1.5rem auto 0;
-    text-decoration: none;
-    color: var(--light);
-    transition: color 0.2s, scale 0.2s;
-    animation: fadeUp 0.6s ease both;    
-    background: linear-gradient(135deg,#6d5ef0,#22b8e6);
-    border-radius: 99px;
-    padding: 6.4px 14.4px;
-}
-
 
 .footer p {
     font-size: smaller;
@@ -380,29 +281,6 @@ body {
     animation-delay: calc(var(--i, 0) * 0.1s);
 }
 
-.prompt > :first-child { margin-top: 0; }
-.prompt > :last-child  { margin-bottom: 0; }
-.prompt > p { margin-block: 0 1rem; }
-
-.prompt ol {
-    margin: 0;
-    padding-left: 1.4rem;
-}
-
-.prompt ol > li { margin-bottom: 1rem; }
-.prompt ol > li:last-child { margin-bottom: 0; }
-
-
-.prompt li > p { margin: 0 0 0.5rem; }
-
-.prompt li ul {
-    margin: 0;
-    padding-left: 1.2rem;
-}
-
-.prompt li ul li { margin-bottom: 0.4rem; }
-
-
 
 @media (max-width: 992px) {
     .grid-container > .header {
@@ -437,7 +315,20 @@ body {
             "main"
             "footer";
     }
-
+    .behind-menu {
+        display: none;
+        position: fixed;
+        height: 50px;
+        width: 100dvw;
+        background-image: var(--panel-bg);
+        z-index: 9;
+        border-left: 1px solid var(--accent);
+        border-right: 1px solid var(--accent);
+        
+    }
+    .behind-menu.show {
+        display: block;
+    }
 
 }
 
@@ -483,5 +374,19 @@ body {
 
     .prompt { padding: 1.2rem 1.1rem; }
     .prompt ol { padding-left: 1.1rem; }
+    
+    .behind-menu {
+        display: none;
+        position: fixed;
+        height: 50px;
+        width: 100dvw;
+        background-image: var(--panel-bg);
+        z-index: 4;
+        border-left: 1px solid var(--accent);
+        border-right: 1px solid var(--accent);
+        
+    }
+    .behind-menu.show {
+        display: block;
+    }
 }
-

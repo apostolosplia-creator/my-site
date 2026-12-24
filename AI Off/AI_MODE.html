@@ -5,17 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#1a1a1a">
 
-    <title>Αρχική</title>
+    <title>AI_MODE</title>
 
     <link rel="icon" href="data:,">
 
     <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="AI_MODE.css">
     <script src="layout.js" defer></script>
+    <script src="AI_MODE.js" defer></script>
+    <link rel="stylesheet" href="facts.css">
+    <script src="facts.js" defer></script>
 
 
 </head>
 <body>
-    
+    <div class="behind-menu"></div>
     <div class="grid-container">
         <nav class="header">
             <a href="index.html">Αρχική</a>
@@ -33,6 +37,7 @@
                 Η παρακάτω ιστοσελίδα φτιάχτηκε από AI σε περίπου 30 δευτερόλεπτα, με μία και μόνο εντολή. Το δικό μου site πήρε πολύ περισσότερο — και δεκάδες bugs παραπάνω. Αν παρατηρήσετε, το ενα είναι γυαλιστερό και «σωστό», αλλά το άλλο έχει λίγη παραπάνω ψυχή (και random facts). Εσείς ποιο προτιμάτε;
             </p>
             <a href="../AI mode/index.html" class="ai-a">AI SITE</a>
+            <span class="hand">👆</span>
             <div class="prompt">
                 <p>
                     Δημιούργησε μια ολοκληρωμένη προσωπική φοιτητική ιστοσελίδα με μοντέρνα, εντυπωσιακή και καλαίσθητη AI αισθητική (καθαρό layout, απαλά gradients, ωραία τυπογραφία και responsive σχεδίαση), η οποία θα λειτουργεί ως η «AI-only εκδοχή» μιας εργασίας στο τμήμα Μηχανικών Πληροφορικής και Ηλεκτρονικών Συστημάτων του Διεθνούς Πανεπιστημίου της Ελλάδος.
@@ -68,7 +73,20 @@
                 </p>
             </div>
             <p class="prompt-show" role="button" tabindex="0" aria-expanded="false">...Δες το prompt</p>
-    
+            
+            <hr class="divider">
+
+            <div class="cards">
+                <div id="card1">
+                    <p id="text1"></p>
+                </div>
+                <div id="card2">
+                    <p id="text2"></p>
+                </div>
+                <div id="card3">
+                    <p id="text3"></p>
+                </div>
+            </div>
         </div>    
         <div class="footer">
             <p>© 2026 Απόστολος Πλιάκος | Εργασία στο πλαίσιο του μαθήματος Γλώσσες & Τεχνολογίες Ιστού</p>

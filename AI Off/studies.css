@@ -1,0 +1,82 @@
+.main > table {
+    width: min(100% - 60px, 800px);
+    margin: 0 auto 2.5rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    background-color: var(--dark);
+    color: var(--softWhite);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: left;
+    box-shadow:
+        0 0 8px rgba(73, 197, 182, 0.35),
+        0 0 20px rgba(73, 197, 182, 0.15);
+    animation: fadeUp 0.6s ease both;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+}
+
+.main > table th,
+.main > table td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid rgba(73, 197, 182, 0.2);
+}
+
+.main > table td:nth-child(2),
+.main > table th:nth-child(2) {
+    width: 6.5rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.main > table tr:first-child th {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+}
+
+.main > table th[colspan] {
+    color: var(--accentLighter);
+    background-color: rgba(73, 197, 182, 0.12);
+}
+
+.main > table tr:last-child > * {
+    border-bottom: none;
+}
+
+.main > table tr:has(td):hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+a {
+    display: block;
+    width: fit-content;
+    margin: 1rem 0 1rem max(30px, calc((100% - 800px) / 2));
+    
+    color: var(--light);
+    transition: color 0.2s, scale 0.2s;
+    animation: fadeUp 0.6s ease both;
+}
+
+a:hover{
+    color: var(--accent);
+    scale: 1.02;    
+}
+
+@media (max-width: 768px) {
+    .main > table {
+        width: calc(100% - 24px);
+        font-size: 0.85rem;
+    }
+
+    .main > table th,
+    .main > table td {
+        padding: 0.55rem 0.6rem;
+    }
+
+    .main > table td:nth-child(2),
+    .main > table th:nth-child(2) {
+        width: 4.5rem;
+    }
+}
