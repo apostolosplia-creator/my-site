@@ -1,0 +1,98 @@
+.goalGrid {
+    display: grid;
+    position: relative;
+    width: 80%;
+    margin: 3rem auto 0;
+    gap: 0.5rem;
+    grid-template-columns: 1fr 4px 1fr;
+}
+
+.goalGrid::before{
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / span 8;
+    border-radius: 6px;
+    background: linear-gradient(to bottom, var(--accent), #245c59);
+}
+
+.goalCardLeft {
+    grid-column: 1;
+}
+
+.goalCardRight {
+    grid-column: 3;
+}
+
+.goalCardLeft,
+.goalCardRight {
+    animation: fadeUp 0.6s ease backwards;
+    animation-delay: calc(var(--i, 0) * 0.1s);
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    background-color: #233137;
+    border: 1px solid #344b52;
+    min-height: 100px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.goalCardLeft::after,
+.goalCardRight::after{
+    position: absolute;
+    content: "";
+    bottom: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    border: 3px solid #1c262b;
+}
+.goalCardLeft::after{
+    right: calc(-7px - 3px - 0.5rem);
+}
+.goalCardRight::after {
+    left: calc(-7px - 3px - 0.5rem);
+}
+.goalCardLeft:hover, 
+.goalCardRight:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);    
+}
+
+
+.goalCardLeft span, 
+.goalCardRight span {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 0px;
+    margin-top: 0.5rem;
+    margin-left: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+.goalCardLeft h4, 
+.goalCardRight h4 {
+    color: var(--light);
+    margin-bottom: 0px;
+    margin-top: 0.5rem;
+    margin-left: 1rem;
+    font-size: 0.9rem;
+}
+.goalCardLeft p, 
+.goalCardRight p {
+    color: var(--softWhite);
+    margin-bottom: 0px;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    font-size: 0.7rem;
+}
+
+.main > .roadmapNote{
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    color: var(--softWhite);
+    border-left: 2px solid var(--accent);
+    padding-left: 1rem;
+}
