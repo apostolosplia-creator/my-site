@@ -49,19 +49,18 @@
     background-color: rgba(255, 255, 255, 0.05);
 }
 
-.main > a {
-    display: block;
+h3 > a {
+    /* display: block;
     width: fit-content;
-    margin: 1rem 0 1rem max(30px, calc((100% - 800px) / 2));
+    margin: 1rem 0 1rem max(30px, calc((100% - 800px) / 2)); */
     
     color: var(--light);
     transition: color 0.2s, scale 0.2s;
     animation: fadeUp 0.6s ease both;
 }
 
-.main > a:hover{
+h3 > a:hover{
     color: var(--accent);
-    scale: 1.02;    
 }
 
 @media (max-width: 768px) {

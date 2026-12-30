@@ -103,6 +103,8 @@ function move(x){
     if (isMoving) return;
     isMoving = true;
 
+    card1.style.cursor = "default";
+    card3.style.cursor = "default";
     card1.classList.remove('selected');
     card2.classList.remove('slideRight');
     card2.classList.remove('slideLeft');
@@ -146,6 +148,26 @@ card3.addEventListener('click', ()=> move(+1));
 card2.addEventListener('transitionend', ()=> {
     update();
     isMoving = false;
+    card1.style.cursor = "pointer";
+    card3.style.cursor = "pointer";
 });
+
+let start;
+let end;
+card2.addEventListener('pointerdown', (e)=> {
+    start = e.clientX;
+});
+card2.addEventListener('pointerup', (e)=> {
+    end = e.clientX;
+    if (end - start > 0){
+        move(-1);
+    }else {
+        move(+1);
+    }
+    start = null;
+    end = null;
+})
+
+
 
 update();

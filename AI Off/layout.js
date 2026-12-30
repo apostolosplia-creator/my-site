@@ -20,7 +20,8 @@ document.addEventListener('click', (e) => {
 
 
 document.querySelectorAll('.main > *, .main > ul > li').forEach((el,i) => el.style.setProperty('--i',i));
-
+document.querySelectorAll('.goalCardLeft, .goalCardRight')
+    .forEach((el, i) => el.style.setProperty('--i', i + 3));
 const topBar = document.querySelector('.behind-menu');
  if(topBar){
     window.addEventListener('scroll', ()=> {
