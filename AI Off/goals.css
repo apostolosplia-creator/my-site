@@ -1,7 +1,7 @@
 .goalGrid {
     display: grid;
     position: relative;
-    width: 80%;
+    width: min(100% - 32px, 800px); 
     margin: 3rem auto 0;
     gap: 0.5rem;
     grid-template-columns: 1fr 4px 1fr;
